@@ -1,0 +1,70 @@
+# MANGO goal-directed generation benchmark
+
+Reproduce the RL results of [Gurevich et al., MANGO, ChemRxiv v1](https://doi.org/10.26434/chemrxiv.15013432/v1), sections 2.3.1–2.3.3 and 4.5. This repository covers Figure 3 and Supplementary Figures S4 and S5. Distribution learning and the separate scaffold-decoration study use different evaluations.
+
+## Reproduce the paper on CPU
+
+Run from the root of this checkout with Python 3.11. No model weights, GPU, network access after installation or cluster scheduler are needed for the analysis.
+
+~~~sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+python -m scripts.reproduce_results
+~~~
+
+The command checks the archived data, integrates 2,625 score trajectories and compares every run and both panel summaries with the released CSVs. It writes new CSVs to `outputs/reproduced/`. Use `--summary-only` for a quick check from the run table.
+
+~~~sh
+python -m pip install -e '.[plots,dev,run]'
+python -m scripts.figures
+python -m pytest -q
+~~~
+
+Plotting requires Arial regular and bold. The script writes PDF, SVG and PNG files to `outputs/figures/`. See [Generation](GENERATION.md) to rerun a generator or recover the original trajectory export.
+
+## Figure 3
+
+Each entry is a sum over 24 tasks, averaged over five replicates. The uncertainty is the sample standard deviation of the five sums. We selected CuMAr 2M retrospectively by mean AUC on this panel.
+
+| Generator | Sum of PMO AUC Top-10 | Sum of terminal Top-10 | Runs reaching 10,000 |
+|---|---:|---:|---:|
+| MANGO, CuMAr 2M | 14.648 ± 0.110 | 16.629 | 106/120 |
+| ACEGEN | 14.626 ± 0.025 | 17.264 | 120/120 |
+| REINVENT4 | 14.351 ± 0.174 | 17.436 | 115/120 |
+| DrugEx | 13.592 ± 0.175 | 15.353 | 120/120 |
+
+For the archived REINVENT4 runs, `seed=0` is a replicate label, not a fixed random seed. The scores can be recomputed from the archive, but a new run with seed zero need not reproduce those molecules. See [Generation](GENERATION.md) for the seed fix and ACEGEN's effective sequence length.
+
+## What the data contain
+
+- [runs.csv](results/runs.csv) has one row per model, task and seed. `calls` counts distinct valid queries. `auc10` and `top10` are the two paper endpoints. The additional Top-1 and Top-100 columns use the same trajectories.
+- [summary.csv](results/summary.csv) contains two panels. Select `tasks=24` for the paper. The 25-task panel retains Valsartan SMARTS for audit. The release includes 15 GuacaMol priors, three CuMAr priors and three external generators. The GuacaMol SMILES atomwise 75% prior occurs in both ablations and is stored once.
+- [trajectories/](results/trajectories/) contains one compressed NumPy archive per model. Each array contains the original scores in paid query order, with no padding. These files support recomputing the metrics. Rechecking canonicalization or model outputs requires the original molecular records.
+- [manifest.json](results/manifest.json) links the model IDs to the source suites and records SHA-256 digests for the release files and reference inputs. Some historical runs have a source tree hash but no clean Git revision. The identifiers `litr_` reflect the original package name.
+
+~~~python
+import numpy as np
+from benchmark.metrics import metrics
+
+with np.load("results/trajectories/new_cumar_2M.npz", allow_pickle=False) as archive:
+    print(metrics(archive["qsar_jnk3/0"]))
+~~~
+
+## Scoring and aggregation
+
+Each (model, task, seed) starts with an empty ledger. The first valid submission of a canonical isomeric SMILES consumes one query, including submissions for checkpoint selection. Repeats reuse the score. An invalid molecule consumes no query. After 10,000 distinct evaluations the adapter stops before any update with a partial reward vector.
+
+[metrics.py](benchmark/metrics.py) integrates the running mean of the best ten distinct molecules by trapezoids, starting at zero and sampling every 100 queries. The final partial interval closes at the last observed query. If a native run ends early, v1 carries the final value forward to 10,000 for integration only. The normalized area divides by 10,000. The terminal metric uses the observed final set. A dagger in Figure 3 marks a model–task pair with at least one short seed.
+
+[results.py](benchmark/results.py) requires exactly one run for each expected cell. It sums tasks within each seed before computing means and sample standard deviations. The published 24-task panel contains 2,520 runs, including 56 short runs.
+
+## Weights and data
+
+This repository contains score trajectories, not model weights or training datasets. To request MANGO weights and matching tokenizer files, contact [Pavel Gurevich](mailto:p.gurevich@ligandpro.ru) and specify the prior, representation and tokenizer from [priors.yaml](configs/priors.yaml). Access to weights and curated CuMAr data is subject to the underlying sources' licensing and redistribution terms. See [MANGO's access instructions](https://github.com/LigandPro/MANGO#model-weights-and-data) and the [preprint](https://doi.org/10.26434/chemrxiv.15013432/v1), Data availability.
+
+## License and attribution
+
+The benchmark code is released under the [MIT License](LICENSE), like [MANGO](https://github.com/LigandPro/MANGO/blob/ff0b80b961f1c2bb5519a76f4089dcadad47a263/LICENSE). Third-party code remains subject to its own license.
+
+Please cite [the preprint](https://doi.org/10.26434/chemrxiv.15013432/v1) and the relevant generator and benchmark papers cited there. Third-party patches retain the [upstream notices](patches/). Pretrained weights and proprietary training data are outside this release.

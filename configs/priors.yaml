@@ -1,0 +1,90 @@
+litr_prior_ablation_ais_atomwise:
+  checkpoint: guacamol-pretrain-atom_in_smiles-atomwise-75aug-seed-42/checkpoints/modded-gpt-epoch=09-step=146271-val_loss=0.46670.ckpt
+  checkpoint_sha256: b4fe08de344b3b5d3be25fc77f3411b785cde3959d6dc4b9ae3fe5cc885cf6ae
+  tokenizer: atom_in_smiles_v2_atomwise
+  tokenizer_sha256: 7c7c288789c689f8ddc28fda64924c469c6eefd99288bc1f5c0c375166a76f77
+litr_prior_ablation_ais_bpe:
+  checkpoint: guacamol-pretrain-atom_in_smiles-bpe-75aug-seed-42/checkpoints/modded-gpt-epoch=09-step=146271-val_loss=1.25299.ckpt
+  checkpoint_sha256: 9de2ce0ab6c6aa7307e79b4b7e3256edcfd915a359e2db5f968464e0aa6c2bd2
+  tokenizer: atom_in_smiles_v2_bpe
+  tokenizer_sha256: 09e3084408dcf86a56c1d4b0f7dab573af78c1a763cd9184ca78167677ff36a1
+litr_prior_ablation_deepsmiles_atomwise:
+  checkpoint: guacamol-pretrain-deepsmiles-atomwise-75aug-seed-42/checkpoints/modded-gpt-epoch=09-step=146271-val_loss=0.45907.ckpt
+  checkpoint_sha256: 9f3b7cdf8a9f2e7c20d8ecf66e25902822369b33f44eb0d3eefa8dae34da8ae1
+  tokenizer: deepsmiles_atomwise
+  tokenizer_sha256: 750649e1840ae0677771f994465c8c1dc2976a6faa8b1f69a5bd0e838aca30f9
+litr_prior_ablation_deepsmiles_bpe:
+  checkpoint: guacamol-pretrain-deepsmiles-bpe-75aug-seed-42/checkpoints/modded-gpt-epoch=09-step=143271-val_loss=1.89001.ckpt
+  checkpoint_sha256: c14ad3388166f7d05a4852a5c801dba2b48792815fef779e5e909c92c7e06835
+  tokenizer: deepsmiles_bpe
+  tokenizer_sha256: 8f43028cd7ffaf6955ec2c22111c265506c9a3d9f70f96979617015ee68d3c77
+litr_prior_ablation_safe_atomwise:
+  checkpoint: guacamol-pretrain-safe-atomwise-75aug-seed-42/checkpoints/modded-gpt-epoch=09-step=143271-val_loss=0.42905.ckpt
+  checkpoint_sha256: 005fcb83b39967a7247921e5570b00bf99cebc3e540882bcb851410c16a1a692
+  tokenizer: safe_atomwise
+  tokenizer_sha256: f696110f7c3a4813b7a6a453b5961848acefda16ff959d2d58489f164b599521
+litr_prior_ablation_safe_bpe:
+  checkpoint: guacamol-pretrain-safe-bpe-75aug-seed-42/checkpoints/modded-gpt-epoch=09-step=146271-val_loss=1.26921.ckpt
+  checkpoint_sha256: 7cf05b0c78b9497a11484ff6acc10e4c6ec90e3a48c0a69891f546b7e9d81964
+  tokenizer: safe_bpe
+  tokenizer_sha256: 19f04da38bf104ed2a6fd12615d949bda215837f958cbd8af9aeb867fa66bbb2
+litr_prior_ablation_selfies_atomwise:
+  checkpoint: guacamol-pretrain-selfies-atomwise-75aug-seed-42/checkpoints/modded-gpt-epoch=09-step=146271-val_loss=0.51259.ckpt
+  checkpoint_sha256: b8d1fbf1ab9bd8bd0f343994d939ccc118b3c1fe001d7c57c71ad53cda8bbd78
+  tokenizer: selfies_atomwise
+  tokenizer_sha256: 00adfa17854e65e6c860adf4a68bb48ddf5cfc7f857f6ba89b04e3536b54395b
+litr_prior_ablation_selfies_bpe:
+  checkpoint: guacamol-pretrain-selfies-bpe-75aug-seed-42/checkpoints/modded-gpt-epoch=09-step=146271-val_loss=1.65735.ckpt
+  checkpoint_sha256: 99360edd9bbf1c32971313e5d558adf19fa761d2f9b77988c59e302446065b20
+  tokenizer: selfies_bpe
+  tokenizer_sha256: a85a745acc7dc6881be4d159d8aa373c0cd8c44777046b89506d4586187fa72c
+litr_prior_ablation_smiles_atomwise_0aug:
+  checkpoint: guacamol-pretrain-smiles-atomwise-0aug-seed-42/checkpoints/modded-gpt-epoch=06-step=101514-val_loss=0.44638.ckpt
+  checkpoint_sha256: 2d31f074750e0d6226023d1f1289b9aa29e43a93dbfa8d9132da924afb5ff155
+  tokenizer: atomwise_tokenizer
+  tokenizer_sha256: 79dbdcf66c21132fcea38fd10575ecc0d27a2c23c238e07943a7d55524f5c13f
+litr_prior_ablation_smiles_atomwise_100aug:
+  checkpoint: guacamol-pretrain-smiles-atomwise-100aug-seed-42/checkpoints/modded-gpt-epoch=09-step=137271-val_loss=0.64602.ckpt
+  checkpoint_sha256: 9b03d17d855a8bceab92afeaf63f1837a14d94c90577ba3c6cff0551ffe6e758
+  tokenizer: atomwise_tokenizer
+  tokenizer_sha256: 79dbdcf66c21132fcea38fd10575ecc0d27a2c23c238e07943a7d55524f5c13f
+litr_prior_ablation_smiles_atomwise_25aug:
+  checkpoint: guacamol-pretrain-smiles-atomwise-25aug-seed-42/checkpoints/modded-gpt-epoch=07-step=116433-val_loss=0.44379.ckpt
+  checkpoint_sha256: ab2c8989d28ad103ec8456cd2b429eebcee84c7d3f2236c7bb0cc4eb6973e24d
+  tokenizer: atomwise_tokenizer
+  tokenizer_sha256: 79dbdcf66c21132fcea38fd10575ecc0d27a2c23c238e07943a7d55524f5c13f
+litr_prior_ablation_smiles_atomwise_50aug:
+  checkpoint: guacamol-pretrain-smiles-atomwise-50aug-seed-42/checkpoints/modded-gpt-epoch=08-step=131352-val_loss=0.44891.ckpt
+  checkpoint_sha256: b8727962353128ce03ddd8ba5486cefecfe042fd0b9ddb211175b7c7d6d283e5
+  tokenizer: atomwise_tokenizer
+  tokenizer_sha256: 79dbdcf66c21132fcea38fd10575ecc0d27a2c23c238e07943a7d55524f5c13f
+litr_prior_ablation_smiles_atomwise_75aug:
+  checkpoint: guacamol-pretrain-smiles-atomwise-75aug-seed-42/checkpoints/modded-gpt-epoch=09-step=146271-val_loss=0.47307.ckpt
+  checkpoint_sha256: e182a7bc5e290b67a17f6b4f62687ea5837edb48cb5b82179dd437c093027fc5
+  tokenizer: atomwise_tokenizer
+  tokenizer_sha256: 79dbdcf66c21132fcea38fd10575ecc0d27a2c23c238e07943a7d55524f5c13f
+litr_prior_ablation_smiles_atomwise_95aug:
+  checkpoint: guacamol-pretrain-smiles-atomwise-95aug-seed-42/checkpoints/modded-gpt-epoch=09-step=146271-val_loss=0.54872.ckpt
+  checkpoint_sha256: 1a23039c2cbe2c54f0e5870b5008fc869477d5f0427e11bf3aabf6520c35819b
+  tokenizer: atomwise_tokenizer
+  tokenizer_sha256: 79dbdcf66c21132fcea38fd10575ecc0d27a2c23c238e07943a7d55524f5c13f
+litr_prior_ablation_smiles_bpe:
+  checkpoint: guacamol-pretrain-smiles-bpe-75aug-seed-42/checkpoints/modded-gpt-epoch=09-step=143271-val_loss=1.67939.ckpt
+  checkpoint_sha256: 2e6a724918a42d2be367d25e17e212ca00f788c06261c782a0ecc7d6bba07e11
+  tokenizer: smiles_bpe
+  tokenizer_sha256: 4ebcd6e283614dd9c8c4ecf48942fbbd9f6050c30d3ee0a951730144ed178cb6
+new_cumar_10M:
+  checkpoint: cumar10m-pretrain-76m-75aug-lr50m-scaling-zinc50m-v2-20261016-004912/checkpoints/modded-gpt-epoch=09-step=389053-val_loss=0.56417.ckpt
+  checkpoint_sha256: e664c78f6244f411cd4e4d0b37ccbb197114e9cfeb1667ea168347a807a9fb92
+  tokenizer: atomwise_tokenizer
+  tokenizer_sha256: 79dbdcf66c21132fcea38fd10575ecc0d27a2c23c238e07943a7d55524f5c13f
+new_cumar_2M:
+  checkpoint: cumar2m-pretrain-76m-75aug-lr50m-scaling-zinc50m-v2-20261016-004912/checkpoints/modded-gpt-epoch=09-step=76308-val_loss=0.59421.ckpt
+  checkpoint_sha256: 500fad08005b11c0c996528f20f4b833152d96e28dfbc37abe178ea54bdf1f8d
+  tokenizer: atomwise_tokenizer
+  tokenizer_sha256: 79dbdcf66c21132fcea38fd10575ecc0d27a2c23c238e07943a7d55524f5c13f
+new_cumar_50M:
+  checkpoint: cumar50m-pretrain-76m-75aug-scaling-zinc50m-fullhash-v3-20261017-132024/checkpoints/modded-gpt-epoch=07-step=901344-val_loss=0.55289.ckpt
+  checkpoint_sha256: 11eadccf5bd6898f433cb701071fd9f87e8d8fdf247b1097705ec75a2d378108
+  tokenizer: atomwise_tokenizer
+  tokenizer_sha256: 79dbdcf66c21132fcea38fd10575ecc0d27a2c23c238e07943a7d55524f5c13f

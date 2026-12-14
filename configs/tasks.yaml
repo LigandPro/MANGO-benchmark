@@ -1,0 +1,285 @@
+guacamol_albuterol_similarity:
+  label: Albuterol sim.
+  aggregation: weighted_sum
+  components:
+  - metric: fingerprint_similarity
+    target: CC(C)(C)NCC(O)c1ccc(O)c(CO)c1
+    fingerprint: fcfp4
+    transform: linear_threshold
+    high: 0.75
+guacamol_amlodipine_mpo:
+  label: Amlodipine MPO
+  aggregation: geometric_mean
+  components:
+  - metric: fingerprint_similarity
+    target: Clc1ccccc1C2C(=C(/N/C(=C2/C(=O)OCC)COCCN)C)\C(=O)OC
+    fingerprint: ecfp4
+  - metric: num_rings
+    transform: gaussian
+    mu: 3.0
+    sigma: 0.5
+guacamol_aripiprazole_similarity:
+  label: Aripiprazole sim.
+  aggregation: weighted_sum
+  components:
+  - metric: fingerprint_similarity
+    target: Clc4cccc(N3CCN(CCCCOc2ccc1c(NC(=O)CC1)c2)CC3)c4Cl
+    fingerprint: ecfp4
+    transform: linear_threshold
+    high: 0.75
+guacamol_celecoxib_rediscovery:
+  label: Celecoxib redisc.
+  aggregation: weighted_sum
+  components:
+  - metric: fingerprint_similarity
+    target: CC1=CC=C(C=C1)C1=CC(=NN1C1=CC=C(C=C1)S(N)(=O)=O)C(F)(F)F
+    fingerprint: ecfp4
+guacamol_deco_hop:
+  label: Decoration hop
+  aggregation: arithmetic_mean
+  components:
+  - metric: fingerprint_similarity
+    target: CCCOc1cc2ncnc(Nc3ccc4ncsc4c3)c2cc1S(=O)(=O)C(C)(C)C
+    fingerprint: phco
+    transform: linear_threshold
+    high: 0.85
+  - metric: substructure_match
+    smarts: CS([#6])(=O)=O
+    match_mode: binary
+    inverse: true
+  - metric: substructure_match
+    smarts: '[#7]-c1ccc2ncsc2c1'
+    match_mode: binary
+    inverse: true
+  - metric: substructure_match
+    smarts: '[#7]-c1n[c;h1]nc2[c;h1]c(-[#8])[c;h0][c;h1]c12'
+    match_mode: binary
+    inverse: false
+guacamol_fexofenadine_mpo:
+  label: Fexofenadine MPO
+  aggregation: geometric_mean
+  components:
+  - metric: fingerprint_similarity
+    target: CC(C)(C(=O)O)c1ccc(cc1)C(O)CCCN2CCC(CC2)C(O)(c3ccccc3)c4ccccc4
+    fingerprint: ap
+    transform: linear_threshold
+    high: 0.8
+  - metric: tpsa
+    transform: max_gaussian
+    mu: 90.0
+    sigma: 10.0
+  - metric: logp
+    transform: min_gaussian
+    mu: 4.0
+    sigma: 1.0
+guacamol_isomers_c11h24:
+  label: Isomers C11H24
+  aggregation: weighted_sum
+  components:
+  - metric: isomer_score
+    formula: C11H24
+    mean_function: geometric
+guacamol_isomers_c9h10n2o2pf2cl:
+  label: Isomers C9H10N2O2PF2Cl
+  aggregation: weighted_sum
+  components:
+  - metric: isomer_score
+    formula: C9H10N2O2PF2Cl
+    mean_function: geometric
+guacamol_median_molecules_1:
+  label: Median mol. 1
+  aggregation: geometric_mean
+  components:
+  - metric: fingerprint_similarity
+    target: CC(C)C1CCC(C)CC1O
+    fingerprint: ecfp4
+  - metric: fingerprint_similarity
+    target: CC1(C)C2CCC1(C)C(=O)C2
+    fingerprint: ecfp4
+guacamol_median_molecules_2:
+  label: Median mol. 2
+  aggregation: geometric_mean
+  components:
+  - metric: fingerprint_similarity
+    target: O=C1N(CC(N2C1CC3=C(C2C4=CC5=C(OCO5)C=C4)NC6=C3C=CC=C6)=O)C
+    fingerprint: ecfp6
+  - metric: fingerprint_similarity
+    target: CCCC1=NN(C2=C1N=C(NC2=O)C3=C(C=CC(=C3)S(=O)(=O)N4CCN(CC4)C)OCC)C
+    fingerprint: ecfp6
+guacamol_mestranol_similarity:
+  label: Mestranol sim.
+  aggregation: weighted_sum
+  components:
+  - metric: fingerprint_similarity
+    target: COc1ccc2[C@H]3CC[C@@]4(C)[C@@H](CC[C@@]4(O)C#C)[C@@H]3CCc2c1
+    fingerprint: ap
+    transform: linear_threshold
+    high: 0.75
+guacamol_osimertinib_mpo:
+  label: Osimertinib MPO
+  aggregation: geometric_mean
+  components:
+  - metric: fingerprint_similarity
+    target: COc1cc(N(C)CCN(C)C)c(NC(=O)C=C)cc1Nc2nccc(n2)c3cn(C)c4ccccc34
+    fingerprint: fcfp4
+    transform: linear_threshold
+    high: 0.8
+  - metric: fingerprint_similarity
+    target: COc1cc(N(C)CCN(C)C)c(NC(=O)C=C)cc1Nc2nccc(n2)c3cn(C)c4ccccc34
+    fingerprint: ecfp6
+    transform: min_gaussian
+    mu: 0.85
+    sigma: 0.1
+  - metric: tpsa
+    transform: max_gaussian
+    mu: 100.0
+    sigma: 10.0
+  - metric: logp
+    transform: min_gaussian
+    mu: 1.0
+    sigma: 1.0
+guacamol_perindopril_mpo:
+  label: Perindopril MPO
+  aggregation: geometric_mean
+  components:
+  - metric: fingerprint_similarity
+    target: O=C(OCC)C(NC(C(=O)N1C(C(=O)O)CC2CCCCC12)C)CCC
+    fingerprint: ecfp4
+  - metric: num_aromatic_rings
+    transform: gaussian
+    mu: 2.0
+    sigma: 0.5
+guacamol_ranolazine_mpo:
+  label: Ranolazine MPO
+  aggregation: geometric_mean
+  components:
+  - metric: fingerprint_similarity
+    target: COc1ccccc1OCC(O)CN2CCN(CC(=O)Nc3c(C)cccc3C)CC2
+    fingerprint: ap
+    transform: linear_threshold
+    high: 0.7
+  - metric: logp
+    transform: max_gaussian
+    mu: 7.0
+    sigma: 1.0
+  - metric: atom_count
+    element: F
+    transform: gaussian
+    mu: 1.0
+    sigma: 1.0
+  - metric: tpsa
+    transform: max_gaussian
+    mu: 95.0
+    sigma: 20.0
+guacamol_scaffold_hop:
+  label: Scaffold hop
+  aggregation: arithmetic_mean
+  components:
+  - metric: fingerprint_similarity
+    target: CCCOc1cc2ncnc(Nc3ccc4ncsc4c3)c2cc1S(=O)(=O)C(C)(C)C
+    fingerprint: phco
+    transform: linear_threshold
+    high: 0.75
+  - metric: substructure_match
+    smarts: '[#6]-[#6]-[#6]-[#8]-[#6]~[#6]~[#6]~[#6]~[#6]-[#7]-c1ccc2ncsc2c1'
+    match_mode: binary
+    inverse: false
+  - metric: substructure_match
+    smarts: '[#7]-c1n[c;h1]nc2[c;h1]c(-[#8])[c;h0][c;h1]c12'
+    match_mode: binary
+    inverse: true
+guacamol_sitagliptin_mpo:
+  label: Sitagliptin MPO
+  aggregation: geometric_mean
+  components:
+  - metric: fingerprint_similarity
+    target: Fc1cc(c(F)cc1F)CC(N)CC(=O)N3Cc2nnc(n2CC3)C(F)(F)F
+    fingerprint: ecfp4
+    transform: gaussian
+    mu: 0.0
+    sigma: 0.1
+  - metric: logp
+    transform: gaussian
+    mu: 2.0165
+    sigma: 0.2
+  - metric: tpsa
+    transform: gaussian
+    mu: 77.04000000000002
+    sigma: 5.0
+  - metric: isomer_score
+    formula: C16H15F6N5O
+    mean_function: geometric
+guacamol_thiothixene_rediscovery:
+  label: Thiothixene redisc.
+  aggregation: weighted_sum
+  components:
+  - metric: fingerprint_similarity
+    target: CN(C)S(=O)(=O)c1ccc2Sc3ccccc3C(=CCCN4CCN(C)CC4)c2c1
+    fingerprint: ecfp4
+guacamol_troglitazone_rediscovery:
+  label: Troglitazone redisc.
+  aggregation: weighted_sum
+  components:
+  - metric: fingerprint_similarity
+    target: Cc1c(C)c2OC(C)(COc3ccc(CC4SC(=O)NC4=O)cc3)CCc2c(C)c1O
+    fingerprint: ecfp4
+guacamol_valsartan_smarts:
+  label: Valsartan SMARTS
+  aggregation: geometric_mean
+  components:
+  - metric: substructure_match
+    smarts: CN(C=O)Cc1ccc(c2ccccc2)cc1
+    match_mode: binary
+    inverse: false
+  - metric: logp
+    transform: gaussian
+    mu: 2.0164999999999997
+    sigma: 0.2
+  - metric: tpsa
+    transform: gaussian
+    mu: 77.04
+    sigma: 5.0
+  - metric: bertz
+    transform: gaussian
+    mu: 896.3804853871782
+    sigma: 30.0
+guacamol_zaleplon_mpo:
+  label: Zaleplon MPO
+  aggregation: geometric_mean
+  components:
+  - metric: fingerprint_similarity
+    target: O=C(C)N(CC)C1=CC=CC(C2=CC=NC3=C(C=NN23)C#N)=C1
+    fingerprint: ecfp4
+  - metric: isomer_score
+    formula: C19H17N3O2
+    mean_function: geometric
+isomers_c7h8n2o2:
+  label: Isomers C7H8N2O2
+  aggregation: weighted_sum
+  components:
+  - metric: isomer_score
+    formula: C7H8N2O2
+    mean_function: geometric
+qed:
+  label: QED
+  aggregation: weighted_sum
+  components:
+  - metric: qed
+qsar_drd2:
+  label: QSAR DRD2
+  aggregation: weighted_sum
+  components:
+  - metric: qsar_activity
+    oracle_name: DRD2
+qsar_gsk3b:
+  label: QSAR GSK3B
+  aggregation: weighted_sum
+  components:
+  - metric: qsar_activity
+    oracle_name: GSK3B
+qsar_jnk3:
+  label: QSAR JNK3
+  aggregation: weighted_sum
+  components:
+  - metric: qsar_activity
+    oracle_name: JNK3

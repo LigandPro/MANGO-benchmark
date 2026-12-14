@@ -1,0 +1,16 @@
+__pycache__/
+*.egg-info/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+.DS_Store
+build/
+outputs/
+weights/
+*.ckpt
+*.prior
+*.pkg
+*.pt
+*.pth
+*.safetensors

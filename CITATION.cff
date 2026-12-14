@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Please cite the MANGO preprint when using these benchmark results."
+title: "MANGO goal-directed generation benchmark"
+type: dataset
+authors:
+  - {family-names: Gurevich, given-names: Pavel E.}
+  - {family-names: Kholmanskikh, given-names: Daniil D.}
+  - {family-names: Schneider, given-names: Mark Yu.}
+  - {family-names: Ryabchenko, given-names: Daria A.}
+  - {family-names: Fedisheva, given-names: Kseniia A.}
+  - {family-names: Kadyrov, given-names: Shamil D.}
+  - {family-names: Oseledets, given-names: Ivan V.}
+  - {family-names: Nikolenko, given-names: Sergei A.}
+  - {family-names: Pak, given-names: Marina A.}
+preferred-citation:
+    type: article
+    title: "MANGO: A Modular Autoregressive Transformer for Molecular Generation and Optimization"
+    doi: "10.26434/chemrxiv.15013432/v1"
+    journal: ChemRxiv
+    year: 2026
+    authors:
+      - {family-names: Gurevich, given-names: Pavel E.}
+      - {family-names: Kholmanskikh, given-names: Daniil D.}
+      - {family-names: Schneider, given-names: Mark Yu.}
+      - {family-names: Ryabchenko, given-names: Daria A.}
+      - {family-names: Fedisheva, given-names: Kseniia A.}
+      - {family-names: Kadyrov, given-names: Shamil D.}
+      - {family-names: Oseledets, given-names: Ivan V.}
+      - {family-names: Nikolenko, given-names: Sergei A.}
+      - {family-names: Pak, given-names: Marina A.}

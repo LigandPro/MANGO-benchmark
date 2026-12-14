@@ -1,0 +1,69 @@
+diff --git a/drugex/data/processing.py b/drugex/data/processing.py
+index 05ab51b..820c350 100644
+--- a/drugex/data/processing.py
++++ b/drugex/data/processing.py
+@@ -98,7 +98,8 @@ class CorpusEncoder(ParallelProcessor):
+             self.corpus,
+             kwargs=self.options,
+             chunk_size=self.chunkSize,
+-            chunks=self.chunks
++            chunks=self.chunks,
++            n_proc=self.nProc,
+         )
+         evaluator.apply(mols, collector)
+ 
+@@ -135,4 +136,4 @@ class RandomTrainTestSplitter(DataSplitter):
+         if len(data) * self.testSize > int(self.maxSize):
+             logger.warning(f'To speed up the training, the test set is reduced to a random sample of {self.maxSize} from the original test!')
+         # data = np.asarray(data)
+-        return train_test_split(data, test_size=test_size, shuffle=self.shuffle)
+\ No newline at end of file
++        return train_test_split(data, test_size=test_size, shuffle=self.shuffle)
+diff --git a/drugex/parallel/evaluator.py b/drugex/parallel/evaluator.py
+index cb5a268..b69f86a 100644
+--- a/drugex/parallel/evaluator.py
++++ b/drugex/parallel/evaluator.py
+@@ -89,10 +89,17 @@ class ParallelSupplierEvaluator(ParallelProcessor):
+         batch_size = self.nProc
+         results = []
+ 
++        if self.nProc == 1:
++            batches = [data[i: i+batch_size] for i in range(0, len(data), batch_size)]
++            for batch in tqdm(batches, desc=f"{self.supplier.__name__ if not desc_string else desc_string} (batch processing)"):
++                for chunk in batch:
++                    results.append(collector(self.run(chunk, error)))
++            return results
++
+         with concurrent.futures.ProcessPoolExecutor(max_workers=self.nProc) as executor:
+             batches = [data[i: i+batch_size] for i in range(0, len(data), batch_size)]
+             for batch in tqdm(batches, desc=f"{self.supplier.__name__ if not desc_string else desc_string} (batch processing)"):
+                 for result in executor.map(self.run, batch, len(batch) * [error]):
+                     results.append(collector(result))
+ 
+-        return results
+\ No newline at end of file
++        return results
+diff --git a/drugex/training/generators/sequence_rnn.py b/drugex/training/generators/sequence_rnn.py
+index 8583d73..65e097f 100644
+--- a/drugex/training/generators/sequence_rnn.py
++++ b/drugex/training/generators/sequence_rnn.py
+@@ -43,6 +43,12 @@ class SequenceRNN(Generator):
+         -------
+         None
+         """
++        if not gpus or gpus[0] < 0 or not torch.cuda.is_available():
++            self.device = torch.device('cpu')
++            self.to(self.device)
++            self.gpus = (-1,)
++            return
++
+         self.device = torch.device(f'cuda:{gpus[0]}')
+         self.to(self.device)
+         self.gpus = (gpus[0],)
+@@ -324,4 +330,4 @@ class SequenceRNN(Generator):
+         df = df_all.head(num_samples)
+         if evaluator:
+             df = pd.concat([df, self.evaluate(df.SMILES.tolist(), evaluator=evaluator, no_multifrag_smiles=no_multifrag_smiles, unmodified_scores=raw_scores)[evaluator.getScorerKeys()]], axis=1)    
+-        return df.drop('Frags', axis=1).round(decimals=3)
+\ No newline at end of file
++        return df.drop('Frags', axis=1).round(decimals=3)

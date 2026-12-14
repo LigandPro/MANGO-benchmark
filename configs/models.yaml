@@ -1,0 +1,62 @@
+mango:
+  rl:
+    sigma: 100.0
+    training_temperature: 1.0
+    batch_size: 128
+    max_length: 100
+    learning_rate: 0.0007
+    n_steps: 1000
+    kl_coef: 0.5
+    entropy_coef: 0.01
+    optimizer: Adam
+    adaptive_temperature:
+      enabled: false
+  diversity:
+    use_experience_replay: true
+    replay_capacity: 1000
+    replay_threshold: 0.8
+    replay_sample_every_n_steps: 10
+    replay_sample_size: 16
+    replay_sampling_strategy: uniform
+    use_scaffold_memory: false
+    use_smiles_repetition_memory: false
+  training:
+    num_epochs: 1
+    accelerator: gpu
+    devices: 1
+    precision: bf16-mixed
+    gradient_clip_val: 3.0
+    log_every_n_steps: 10
+    save_checkpoint: false
+    early_stopping: false
+    save_final_checkpoint: false
+acegen:
+  prior: gru_chembl34
+  batch_size: 128
+  steps: 157
+  max_length: 200
+  sigma: 120
+  lr: 0.0001
+  eps: 1.0e-08
+  weight_decay: 0
+  replay_capacity: 100
+  replay_batch_size: 10
+drugex:
+  batch_size: 128
+  epochs: 20
+  lr: 0.001
+  max_length: 100
+  embedding: 128
+  hidden: 512
+  epsilon: 0.1
+  beta: 0.0
+  samples: 1000
+  final_pool: 512
+reinvent4:
+  prior: reinvent.prior
+  steps: 470
+  batch_size: 64
+  sigma: 128.0
+  lr: 0.0001
+  memory_size: 50
+  sample_size: 10
