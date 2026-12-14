@@ -93,6 +93,60 @@ python -m scripts.reproduce_results --from-runs outputs --suite paper
 
 Use `--suite full` to require all 25 tasks. Collect with the same checkout used for generation: `recipe_sha256` covers the local benchmark modules, YAML files and patches, not installed dependencies. The collector verifies run identities and the hashes of `config.json` and `oracle_ledger.csv` recorded in `metrics.json`. It recalculates metrics from each ledger and writes `outputs/rerun/{runs,summary}.csv`. Missing cells fail the check.
 
+## Benchmark your own generator
+
+The CLI supports the four bundled adapters. For another generator, use the Python API below from the repository root after installing `python -m pip install -e '.[run]'`. This produces a local comparison, not a submission to a public leaderboard.
+
+Save the following as `my_benchmark.py`. Replace the example `optimize` with your training or sampling loop. Start each run from the same initial checkpoint with fresh optimizer and replay state. Seed your libraries with `seed`. Send batches of SMILES to `oracle` in generation order, including any checkpoint-selection queries. Use the returned scores for updates; let `BudgetReached` propagate so that a partial batch never reaches the optimizer.
+
+~~~python
+from pathlib import Path
+
+from benchmark.metrics import BUDGET, metrics
+from benchmark.oracle import BudgetReached, Oracle
+from benchmark.results import FIGURE, PAPER, SEEDS, load_runs, summarize, write_csv
+
+
+def optimize(oracle, seed):
+    # CPU example: two distinct molecules, one duplicate and one invalid input.
+    print(oracle(["CCO", "OCC", "CC", ""]))
+
+
+def evaluate(task, seed, budget=BUDGET, root=Path("outputs/custom")):
+    folder = root / task / f"seed_{seed:03d}"
+    folder.mkdir(parents=True, exist_ok=False)
+    oracle = Oracle(task, folder, budget)
+    try:
+        optimize(oracle, seed)
+    except BudgetReached:
+        if len(oracle.scores) != budget:
+            raise
+    finally:
+        oracle.close()
+    scores = metrics(list(oracle.scores.values()), budget=budget)
+    return dict(model="my_model", task=task, seed=seed, **scores)
+
+
+print(evaluate("qed", 0, budget=2, root=Path("outputs/custom-smoke")))
+~~~
+
+Run `python my_benchmark.py`. Expect `calls=2`, identical scores for the first two inputs and zero for the last. Each run writes an ordered `oracle_ledger.csv`. Use fresh output directories for retries.
+
+After connecting your model and setting up the [QSAR worker](#qsar-worker), **replace the last print statement** with the following. Fix your generation cap and hyperparameters before evaluation. Record the model revision, weights, settings and stopping rule with your results.
+
+~~~python
+rows = [evaluate(task, seed) for task in PAPER for seed in SEEDS]
+reference = [r for r in load_runs() if r["model"] in FIGURE.values() and r["task"] in PAPER]
+table = summarize(reference + rows, include_full=False)
+table.sort(key=lambda r: r["sum_auc10_mean"], reverse=True)
+write_csv(Path("outputs/custom/runs.csv"), rows)
+write_csv(Path("outputs/custom/comparison.csv"), table)
+for r in table:
+    print(r["model"], round(r["sum_auc10_mean"], 3), r["complete"], "/", r["runs"])
+~~~
+
+The five rows are ordered by mean summed PMO AUC Top-10, highest first. Report the number of runs reaching 10,000 queries alongside the score. Short runs use the [paper's flat-tail convention](README.md#scoring-and-aggregation). The example uses the same metrics and panel checks as the CLI, but does not verify custom model assets or settings.
+
 ## Audit an original export
 
 The data source was the ordered set of charged, valid records in each historical `oracle_ledger.csv`. The original ledgers contain canonical SMILES and additional audit fields. The compact runner writes only paid queries. To regenerate one NPZ from the original source files, run the command below.
@@ -101,4 +155,6 @@ The data source was the ordered set of charged, valid records in each historical
 python -m scripts.export_ledger new_cumar_2M /path/to/original/suite
 ~~~
 
-The exporter verifies every ledger against [runs.csv](results/runs.csv), checks distinct canonical keys and contiguous query indices, and writes `outputs/export/new_cumar_2M.npz`. Compare the arrays by key, since ZIP compression can differ between library versions. The manuscript plotting inputs were checked against source revision `2c45f425f0d8c2d2137990faad27d7481cc4b0cc`. The release manifest distinguishes hashes recorded at run time from weight hashes obtained later (`assets_at_audit`).
+The exporter looks under `<suite>/<task>/*/seed_NNN/oracle_ledger.csv` and selects the file whose SHA-256 matches [runs.csv](results/runs.csv). It checks distinct canonical keys and contiguous query indices, then writes `outputs/export/new_cumar_2M.npz`. Compare arrays by key, since ZIP compression can differ between library versions.
+
+The [manifest](results/manifest.json) specifies software versions for reruns. ACEGEN and REINVENT4 asset checksums were collected during the audit, not during training.

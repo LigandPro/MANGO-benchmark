@@ -44,15 +44,15 @@ def check_weights(model, prior, weights):
         for name in ("checkpoint", "tokenizer"):
             check_asset(weights / assets[name], assets[name + "_sha256"])
     else:
-        manifest = release_manifest()["models"][FIGURE[model]]
+        assets = release_manifest()["asset_sha256"][model]
         if model == "acegen":
             from acegen.models import models
 
             paths = models[SETTINGS["acegen"]["prior"]][3:5]
             for path in paths:
-                check_asset(Path(path), manifest["assets_at_audit"][Path(path).name])
+                check_asset(Path(path), assets[Path(path).name])
         else:
-            for name, digest in (manifest.get("assets") or manifest["assets_at_audit"]).items():
+            for name, digest in assets.items():
                 check_asset(weights / name, digest)
 
 

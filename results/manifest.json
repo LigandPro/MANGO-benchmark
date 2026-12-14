@@ -3,241 +3,48 @@
   "budget": 10000,
   "frequency": 100,
   "excluded_from_paper": "guacamol_valsartan_smarts",
-  "seeds": [
-    0,
-    1,
-    2,
-    3,
-    4
-  ],
-  "models": {
-    "acegen_gru": {
-      "generator": "acegen",
-      "native_id": "acegen_gru",
-      "package_tree_sha256": "01ee62b72bdf06801ba8184e15a8d51046d572fc739f3e5fc4cad08ed0665b96",
-      "benchmark_commit": "unknown",
-      "benchmark_dirty_sha256": null,
-      "protocol": "protocol-v3",
-      "metrics": "v3",
-      "assets_at_audit": {
-        "gru_chembl34.ckpt": "00656b4b94ab4ea23ba4d248c752cc6f210ce29fed987212fb6ab60876db5f8a",
-        "gru_chembl34_vocabulary.ckpt": "ee10b43883da25b0c3327fdf92478d77aa4560ea921342405fb430481442da5e"
-      },
-      "suite": "prior_ablation_25_5seed"
-    },
-    "drugex_lstm_chembl31_native_batching": {
-      "generator": "drugex",
-      "native_id": "drugex_lstm_chembl31_native_batching",
-      "package_tree_sha256": "7d214bd558ab3c868e161683b427cd284556180656ed86d10015b2e8f67abe47",
-      "benchmark_commit": "unknown",
-      "benchmark_dirty_sha256": null,
-      "protocol": "protocol-v3",
-      "metrics": "v3",
-      "assets": {
-        "chembl_31_smiles_rnn_PT.pkg": "e183c9860c27aa768adbdfab55fbe5a8935a1ab08ec2c63706e4bf4b6031ecb9",
-        "chembl_31_smiles_rnn_PT.vocab": "58ed07683229192e8d3e37a48ef750b6f00d9637075ae13eed4db999ea346462"
-      },
-      "suite": "drugex_protocol_v3_native_25_5seed"
-    },
-    "litr_prior_ablation_ais_atomwise": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_ais_atomwise",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_a"
-    },
-    "litr_prior_ablation_ais_bpe": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_ais_bpe",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_b"
-    },
-    "litr_prior_ablation_deepsmiles_atomwise": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_deepsmiles_atomwise",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_c"
-    },
-    "litr_prior_ablation_deepsmiles_bpe": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_deepsmiles_bpe",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_a"
-    },
-    "litr_prior_ablation_safe_atomwise": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_safe_atomwise",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_b"
-    },
-    "litr_prior_ablation_safe_bpe": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_safe_bpe",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_c"
-    },
-    "litr_prior_ablation_selfies_atomwise": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_selfies_atomwise",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_a"
-    },
-    "litr_prior_ablation_selfies_bpe": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_selfies_bpe",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_b"
-    },
-    "litr_prior_ablation_smiles_atomwise_0aug": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_smiles_atomwise_0aug",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_c"
-    },
-    "litr_prior_ablation_smiles_atomwise_100aug": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_smiles_atomwise_100aug",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_a"
-    },
-    "litr_prior_ablation_smiles_atomwise_25aug": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_smiles_atomwise_25aug",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_b"
-    },
-    "litr_prior_ablation_smiles_atomwise_50aug": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_smiles_atomwise_50aug",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_c"
-    },
-    "litr_prior_ablation_smiles_atomwise_75aug": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_smiles_atomwise_75aug",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_a"
-    },
-    "litr_prior_ablation_smiles_atomwise_95aug": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_smiles_atomwise_95aug",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_b"
-    },
-    "litr_prior_ablation_smiles_bpe": {
-      "generator": "mango",
-      "native_id": "litr_gua_fixed_smiles_bpe",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c166f9cbdf472ffe4d6f8d2a6b10cac90def3f6f54af29ec7692ac7d996e36ad",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "fixed_replay_20261008_guacamol_c"
-    },
-    "new_cumar_10M": {
-      "generator": "mango",
-      "native_id": "litr_cumar10m_zinc50mv2_lr0007",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c1edf9588d8648b3ff0c37ff0f37b85bbbbcb5ae3a06b91ece2405ca1675017d",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "cumar10m_zinc50mv2_lr0007_20261017"
-    },
-    "new_cumar_2M": {
-      "generator": "mango",
-      "native_id": "litr_cumar2m_zinc50mv2_lr0007",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c1edf9588d8648b3ff0c37ff0f37b85bbbbcb5ae3a06b91ece2405ca1675017d",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "cumar2m_zinc50mv2_lr0007_20261017"
-    },
-    "new_cumar_50M": {
-      "generator": "mango",
-      "native_id": "litr_cumar50m_zinc50mv3_lr0007",
-      "package_tree_sha256": "12e6e50c191911c0ba810df6a9c68964221d7162932b3258424b2d8f28915529",
-      "benchmark_commit": "ceff86f906562c9332da1f385ba4a7171dba8023",
-      "benchmark_dirty_sha256": "c1edf9588d8648b3ff0c37ff0f37b85bbbbcb5ae3a06b91ece2405ca1675017d",
-      "protocol": "protocol-v3",
-      "metrics": "v4",
-      "suite": "cumar50m_zinc50mv3_lr0007_20261020"
-    },
-    "reinvent4_replay": {
-      "generator": "reinvent4",
-      "native_id": "reinvent4_replay",
-      "package_tree_sha256": "e419af0557687f230c3cedddf5b337b061b81da010743d658b45086a9265f8c8",
-      "benchmark_commit": "unknown",
-      "benchmark_dirty_sha256": null,
-      "protocol": "protocol-v3",
-      "metrics": "v3",
-      "assets_at_audit": {
-        "reinvent.prior": "b6513ec6dbc54c87ea45cdbf9b4aaefadd7652548b74175366b27f12ec5732fe"
-      },
-      "suite": "reinvent4_replay_clean_protocol_v3_25_5seed"
-    }
+  "seeds": [0, 1, 2, 3, 4],
+  "adapter_versions": {
+    "mango": "1.0.0",
+    "acegen": "1.1",
+    "reinvent4": "4.7.15",
+    "drugex": "3.4.8"
   },
-  "source_sha256": {
-    "per_run_evidence.csv": "66f3f0bc2a44cac1ae7261c09a2d408ee51893d68c36d2472f34b2ff065adbfc",
-    "figure3_data.csv": "a08f7ee24b54548bc673e4fc8d12a4027d0b5a5172883da2c126edc231d213b6",
-    "summary_24_and_25_tasks.csv": "d1a84940473d808b330be07123253bcb01c12eb0464ed019833075f3af7cda3c",
-    "chemrxiv.15013432_v1.pdf": "4af7816eeef84b19d1f1017c9c188c65775115cad313bdc4dcbe4f7713cf1301"
+  "models": [
+    "acegen_gru",
+    "drugex_lstm_chembl31_native_batching",
+    "litr_prior_ablation_ais_atomwise",
+    "litr_prior_ablation_ais_bpe",
+    "litr_prior_ablation_deepsmiles_atomwise",
+    "litr_prior_ablation_deepsmiles_bpe",
+    "litr_prior_ablation_safe_atomwise",
+    "litr_prior_ablation_safe_bpe",
+    "litr_prior_ablation_selfies_atomwise",
+    "litr_prior_ablation_selfies_bpe",
+    "litr_prior_ablation_smiles_atomwise_0aug",
+    "litr_prior_ablation_smiles_atomwise_100aug",
+    "litr_prior_ablation_smiles_atomwise_25aug",
+    "litr_prior_ablation_smiles_atomwise_50aug",
+    "litr_prior_ablation_smiles_atomwise_75aug",
+    "litr_prior_ablation_smiles_atomwise_95aug",
+    "litr_prior_ablation_smiles_bpe",
+    "new_cumar_10M",
+    "new_cumar_2M",
+    "new_cumar_50M",
+    "reinvent4_replay"
+  ],
+  "asset_sha256": {
+    "acegen": {
+      "gru_chembl34.ckpt": "00656b4b94ab4ea23ba4d248c752cc6f210ce29fed987212fb6ab60876db5f8a",
+      "gru_chembl34_vocabulary.ckpt": "ee10b43883da25b0c3327fdf92478d77aa4560ea921342405fb430481442da5e"
+    },
+    "drugex": {
+      "chembl_31_smiles_rnn_PT.pkg": "e183c9860c27aa768adbdfab55fbe5a8935a1ab08ec2c63706e4bf4b6031ecb9",
+      "chembl_31_smiles_rnn_PT.vocab": "58ed07683229192e8d3e37a48ef750b6f00d9637075ae13eed4db999ea346462"
+    },
+    "reinvent4": {
+      "reinvent.prior": "b6513ec6dbc54c87ea45cdbf9b4aaefadd7652548b74175366b27f12ec5732fe"
+    }
   },
   "sha256": {
     "runs.csv": "6e8fd828f920779e30f96429f6880dc3ce19909bd33531205478600ee2694387",

@@ -31,6 +31,14 @@ def charged_scores(path):
     return np.asarray(values, dtype=np.float64)
 
 
+def find_ledger(task_dir, seed, digest):
+    """Match by content because source directory names vary between suites."""
+    for path in task_dir.glob(f"*/seed_{seed:03d}/oracle_ledger.csv"):
+        if sha256(path) == digest:
+            return path
+    raise ValueError(f"No matching ledger in {task_dir} for seed {seed}")
+
+
 def main():
     manifest = release_manifest()
     parser = argparse.ArgumentParser(description=__doc__)
@@ -39,15 +47,12 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("outputs/export"))
     args = parser.parse_args()
     output = output_path(args.output / f"{args.model}.npz")
-    native_id = manifest["models"][args.model]["native_id"]
     arrays = {}
     for row in load_runs(manifest):
         model, task, seed = key(row)
         if model != args.model:
             continue
-        path = args.suite / task / native_id / f"seed_{seed:03d}" / "oracle_ledger.csv"
-        if sha256(path) != row["ledger_sha256"]:
-            raise ValueError(f"Unexpected ledger: {path}")
+        path = find_ledger(args.suite / task, seed, row["ledger_sha256"])
         values = charged_scores(path)
         if len(values) != row["calls"]:
             raise ValueError(f"Unexpected number of scores: {path}")

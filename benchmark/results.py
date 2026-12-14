@@ -48,15 +48,21 @@ def recipe_sha256():
 
 def release_manifest():
     manifest = json.loads((RESULTS / "manifest.json").read_text())
-    protocol = dict(
-        budget=BUDGET, frequency=INTERVAL, seeds=list(SEEDS), excluded_from_paper=EXCLUDED
-    )
+    protocol = {
+        "budget": BUDGET,
+        "frequency": INTERVAL,
+        "seeds": list(SEEDS),
+        "excluded_from_paper": EXCLUDED,
+    }
     for name, value in protocol.items():
         if manifest[name] != value:
             raise ValueError(f"Unexpected release protocol: {name}")
     models = PRIORS.keys() | set(FIGURE.values())
-    if manifest["models"].keys() != models:
+    if sorted(manifest["models"]) != sorted(models):
         raise ValueError("Release model list does not match the configured generators")
+    assets = manifest["asset_sha256"]
+    if assets.keys() != FIGURE.keys() - {"mango"} or not all(assets.values()):
+        raise ValueError("Missing external generator assets")
     files = {"runs.csv", "summary.csv"} | {f"trajectories/{model}.npz" for model in models}
     if manifest["sha256"].keys() != files:
         raise ValueError("Incomplete or unexpected release checksums")

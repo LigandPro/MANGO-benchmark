@@ -19,7 +19,7 @@ from benchmark.results import (
     summarize,
     validate,
 )
-from scripts.export_ledger import charged_scores
+from scripts.export_ledger import charged_scores, find_ledger
 from scripts.reproduce_results import collect, verify_release
 
 
@@ -34,6 +34,20 @@ def test_archived_ledger(tmp_path):
         f.write("3,C,True,True,0.5\n")
     with pytest.raises(ValueError, match="index 3"):
         charged_scores(path)
+
+
+def test_find_ledger_by_content(tmp_path):
+    for model in ("other", "renamed"):
+        path = tmp_path / model / "seed_000" / "oracle_ledger.csv"
+        path.parent.mkdir(parents=True)
+        path.write_text(model)
+    digest = sha256(path)
+    assert find_ledger(tmp_path, 0, digest) == path
+    with pytest.raises(ValueError, match="No matching ledger"):
+        find_ledger(tmp_path, 1, digest)
+    path.write_text("changed")
+    with pytest.raises(ValueError, match="No matching ledger"):
+        find_ledger(tmp_path, 0, digest)
 
 
 def test_coverage():

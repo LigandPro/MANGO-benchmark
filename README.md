@@ -2,6 +2,32 @@
 
 Reproduce the RL results of [Gurevich et al., MANGO, ChemRxiv v1](https://doi.org/10.26434/chemrxiv.15013432/v1), sections 2.3.1–2.3.3 and 4.5. This repository covers Figure 3 and Supplementary Figures S4 and S5. Distribution learning and the separate scaffold-decoration study use different evaluations.
 
+## Run the benchmark
+
+To **run a generator**, start in the repository root with one CUDA GPU. Follow the [installation and weights guide](GENERATION.md#software-and-assets) for your generator. To **recompute existing scores** without a GPU or weights, skip to [CPU reproduction](#reproduce-the-paper-on-cpu).
+
+First, run a small MANGO check on QED. This task does not require PyTDC.
+
+~~~sh
+python -m benchmark.run --model mango --prior new_cumar_2M --weights weights \
+    --task qed --seeds 0 --budget 200 --output outputs/smoke
+~~~
+
+Check `outputs/smoke/qed/new_cumar_2M/seed_000/metrics.json` for `calls` and `budget_reached`. Keep this check separate from the paper results.
+
+Next, configure the [QSAR worker](GENERATION.md#qsar-worker), then run and summarize the paper panel (24 tasks × seeds 0–4, up to 10,000 distinct queries per run):
+
+~~~sh
+python -m benchmark.run --model mango --prior new_cumar_2M --weights weights \
+    --suite paper --output outputs/paper
+python -m scripts.reproduce_results --from-runs outputs/paper --suite paper \
+    --output outputs/report
+~~~
+
+Compare `sum_auc10_mean` and `sum_top10_mean` in `outputs/report/summary.csv` with [Figure 3](#figure-3). Higher is better. For the 25-task audit including Valsartan SMARTS, use `--suite full` in both commands and a fresh output directory.
+
+[Run ACEGEN, REINVENT4 or DrugEx](GENERATION.md#full-evaluation) · [Benchmark your own generator](GENERATION.md#benchmark-your-own-generator)
+
 ## Reproduce the paper on CPU
 
 Run from the root of this checkout with Python 3.11. No model weights, GPU, network access after installation or cluster scheduler are needed for the analysis.
@@ -41,7 +67,7 @@ For the archived REINVENT4 runs, `seed=0` is a replicate label, not a fixed rand
 - [runs.csv](results/runs.csv) has one row per model, task and seed. `calls` counts distinct valid queries. `auc10` and `top10` are the two paper endpoints. The additional Top-1 and Top-100 columns use the same trajectories.
 - [summary.csv](results/summary.csv) contains two panels. Select `tasks=24` for the paper. The 25-task panel retains Valsartan SMARTS for audit. The release includes 15 GuacaMol priors, three CuMAr priors and three external generators. The GuacaMol SMILES atomwise 75% prior occurs in both ablations and is stored once.
 - [trajectories/](results/trajectories/) contains one compressed NumPy archive per model. Each array contains the original scores in paid query order, with no padding. These files support recomputing the metrics. Rechecking canonicalization or model outputs requires the original molecular records.
-- [manifest.json](results/manifest.json) links the model IDs to the source suites and records SHA-256 digests for the release files and reference inputs. Some historical runs have a source tree hash but no clean Git revision. The identifiers `litr_` reflect the original package name.
+- [manifest.json](results/manifest.json) lists the evaluation protocol, model IDs, software versions for reruns and SHA-256 checksums for the release files and external weights and vocabularies. MANGO checkpoint and tokenizer checksums are in [priors.yaml](configs/priors.yaml).
 
 ~~~python
 import numpy as np
