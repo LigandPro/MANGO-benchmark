@@ -1,6 +1,29 @@
-# MANGO goal-directed generation benchmark
+<div align="center">
+
+# MANGO-benchmark
+
+**Goal-directed molecular generation benchmark for MANGO**
+
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
+[![Preprint: ChemRxiv](https://img.shields.io/badge/preprint-ChemRxiv-b31b1b?style=flat-square)](https://doi.org/10.26434/chemrxiv.15013432/v1)
+[![LigandPro](https://img.shields.io/badge/org-LigandPro-1f6feb?style=flat-square)](https://ligandpro.ru/en)
+
+[Run the benchmark](#run-the-benchmark) · [CPU reproduction](#reproduce-the-paper-on-cpu) · [Figure 3](#figure-3) · [Data format](#what-the-data-contain) · [Citation](#citation)
+
+</div>
+
+---
 
 Reproduce the RL results of [Gurevich et al., MANGO, ChemRxiv v1](https://doi.org/10.26434/chemrxiv.15013432/v1), sections 2.3.1–2.3.3 and 4.5. This repository covers Figure 3 and Supplementary Figures S4 and S5. Distribution learning and the separate scaffold-decoration study use different evaluations.
+
+```mermaid
+flowchart LR
+    G["Generators<br/>MANGO · ACEGEN<br/>REINVENT4 · DrugEx"] --> O["Shared Oracle & Ledger<br/>canonical isomeric SMILES<br/>10,000 distinct queries"]
+    O --> T["Archived Trajectories<br/>21 NPZ files · 2,625 runs"]
+    T --> M["Trapezoidal Metrics<br/>AUC Top-10 & Terminal Top-10"]
+    M --> R["Summary & Figures<br/>24-task paper · 25-task audit"]
+```
 
 ## Run the benchmark
 
@@ -8,21 +31,21 @@ To **run a generator**, start in the repository root with one CUDA GPU. Follow t
 
 First, run a small MANGO check on QED. This task does not require PyTDC.
 
-~~~sh
+```sh
 python -m benchmark.run --model mango --prior new_cumar_2M --weights weights \
     --task qed --seeds 0 --budget 200 --output outputs/smoke
-~~~
+```
 
 Check `outputs/smoke/qed/new_cumar_2M/seed_000/metrics.json` for `calls` and `budget_reached`. Keep this check separate from the paper results.
 
 Next, configure the [QSAR worker](GENERATION.md#qsar-worker), then run and summarize the paper panel (24 tasks × seeds 0–4, up to 10,000 distinct queries per run):
 
-~~~sh
+```sh
 python -m benchmark.run --model mango --prior new_cumar_2M --weights weights \
     --suite paper --output outputs/paper
 python -m scripts.reproduce_results --from-runs outputs/paper --suite paper \
     --output outputs/report
-~~~
+```
 
 Compare `sum_auc10_mean` and `sum_top10_mean` in `outputs/report/summary.csv` with [Figure 3](#figure-3). Higher is better. For the 25-task audit including Valsartan SMARTS, use `--suite full` in both commands and a fresh output directory.
 
@@ -32,20 +55,20 @@ Compare `sum_auc10_mean` and `sum_top10_mean` in `outputs/report/summary.csv` wi
 
 Run from the root of this checkout with Python 3.11. No model weights, GPU, network access after installation or cluster scheduler are needed for the analysis.
 
-~~~sh
+```sh
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 python -m scripts.reproduce_results
-~~~
+```
 
 The command checks the archived data, integrates 2,625 score trajectories and compares every run and both panel summaries with the released CSVs. It writes new CSVs to `outputs/reproduced/`. Use `--summary-only` for a quick check from the run table.
 
-~~~sh
+```sh
 python -m pip install -e '.[plots,dev,run]'
 python -m scripts.figures
 python -m pytest -q
-~~~
+```
 
 Plotting requires Arial regular and bold. The script writes PDF, SVG and PNG files to `outputs/figures/`. See [Generation](GENERATION.md) to rerun a generator or recover the original trajectory export.
 
@@ -69,13 +92,13 @@ For the archived REINVENT4 runs, `seed=0` is a replicate label, not a fixed rand
 - [trajectories/](results/trajectories/) contains one compressed NumPy archive per model. Each array contains the original scores in paid query order, with no padding. These files support recomputing the metrics. Rechecking canonicalization or model outputs requires the original molecular records.
 - [manifest.json](results/manifest.json) lists the evaluation protocol, model IDs, software versions for reruns and SHA-256 checksums for the release files and external weights and vocabularies. MANGO checkpoint and tokenizer checksums are in [priors.yaml](configs/priors.yaml).
 
-~~~python
+```python
 import numpy as np
 from benchmark.metrics import metrics
 
 with np.load("results/trajectories/new_cumar_2M.npz", allow_pickle=False) as archive:
     print(metrics(archive["qsar_jnk3/0"]))
-~~~
+```
 
 ## Scoring and aggregation
 
@@ -89,8 +112,26 @@ Each (model, task, seed) starts with an empty ledger. The first valid submission
 
 This repository contains score trajectories, not model weights or training datasets. To request MANGO weights and matching tokenizer files, contact [Pavel Gurevich](mailto:p.gurevich@ligandpro.ru) and specify the prior, representation and tokenizer from [priors.yaml](configs/priors.yaml). Access to weights and curated CuMAr data is subject to the underlying sources' licensing and redistribution terms. See [MANGO's access instructions](https://github.com/LigandPro/MANGO#model-weights-and-data) and the [preprint](https://doi.org/10.26434/chemrxiv.15013432/v1), Data availability.
 
-## License and attribution
+## Citation
 
-The benchmark code is released under the [MIT License](LICENSE), like [MANGO](https://github.com/LigandPro/MANGO/blob/ff0b80b961f1c2bb5519a76f4089dcadad47a263/LICENSE). Third-party code remains subject to its own license.
+If you use this benchmark or the archived trajectories in your work, please cite the MANGO preprint (see also [CITATION.cff](CITATION.cff)):
 
-Please cite [the preprint](https://doi.org/10.26434/chemrxiv.15013432/v1) and the relevant generator and benchmark papers cited there. Third-party patches retain the [upstream notices](patches/). Pretrained weights and proprietary training data are outside this release.
+```bibtex
+@article{gurevich2026mango,
+  title   = {MANGO: A Modular Autoregressive Transformer for Molecular Generation and Optimization},
+  author  = {Gurevich, Pavel E. and Kholmanskikh, Daniil D. and Schneider, Mark Yu. and Ryabchenko, Daria A. and Fedisheva, Kseniia A. and Kadyrov, Shamil D. and Oseledets, Ivan V. and Nikolenko, Sergei A. and Pak, Marina A.},
+  journal = {ChemRxiv},
+  year    = {2026},
+  doi     = {10.26434/chemrxiv.15013432/v1},
+  url     = {https://doi.org/10.26434/chemrxiv.15013432/v1}
+}
+```
+
+## License and links
+
+The benchmark code is released under the [MIT License](LICENSE), like [MANGO](https://github.com/LigandPro/MANGO/blob/main/LICENSE). Third-party code and patches retain their upstream licenses; see [NOTICE](NOTICE) and [patches/](patches/). Pretrained weights and proprietary training data are outside this release.
+
+Please cite [the preprint](https://doi.org/10.26434/chemrxiv.15013432/v1) and the relevant generator and benchmark papers cited there.
+
+- **Code & data**: [MANGO](https://github.com/LigandPro/MANGO) · [CuMAr](https://github.com/LigandPro/CuMAr) · [MANGO-benchmark](https://github.com/LigandPro/MANGO-benchmark)
+- **Organization**: [LigandPro](https://ligandpro.ru/en) · [GitHub](https://github.com/LigandPro)

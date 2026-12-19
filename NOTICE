@@ -1,0 +1,21 @@
+MANGO-benchmark
+Copyright (c) 2026 LigandPro
+
+This repository is licensed under the MIT License (see LICENSE).
+
+Third-party notices and patches
+-------------------------------
+The patches/ directory contains integration patches and the corresponding
+upstream license texts for external molecular generators evaluated in this
+benchmark. Third-party code remains subject to its own license terms:
+
+- ACEGEN (patches/acegen.LICENSE)
+  MIT License
+  Copyright (c) 2024 www.compscience.org
+
+- DrugEx (patches/drugex.LICENSE, patches/drugex.patch)
+  MIT License
+  Copyright (c) 2017 Xuhan Liu
+
+- REINVENT4 (patches/reinvent.LICENSE, patches/reinvent.patch)
+  Apache License, Version 2.0

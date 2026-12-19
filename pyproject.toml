@@ -1,20 +1,57 @@
 [build-system]
-requires = ["setuptools>=77.0.3"]
+requires = ["setuptools>=77.0.3,<81"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "mango-benchmark"
-version = "0.1.0"
+version = "1.0.0"
 description = "Goal-directed generation benchmark for MANGO (ChemRxiv v1)"
+readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
-license-files = ["LICENSE", "patches/*.LICENSE"]
+license-files = ["LICENSE", "NOTICE", "patches/*.LICENSE"]
+authors = [
+    { name = "Pavel E. Gurevich", email = "p.gurevich@ligandpro.ru" },
+    { name = "Daniil D. Kholmanskikh" },
+    { name = "Mark Yu. Schneider" },
+    { name = "Daria A. Ryabchenko" },
+    { name = "Kseniia A. Fedisheva" },
+    { name = "Shamil D. Kadyrov" },
+    { name = "Ivan V. Oseledets" },
+    { name = "Sergei A. Nikolenko" },
+    { name = "Marina A. Pak" },
+]
+keywords = [
+    "molecular generation",
+    "benchmark",
+    "reinforcement learning",
+    "de novo drug design",
+    "cheminformatics",
+    "smiles",
+    "goal-directed optimization",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
 dependencies = ["numpy>=1.24", "PyYAML>=6"]
 
 [project.optional-dependencies]
 plots = ["matplotlib>=3.8"]
 run = ["rdkit>=2023.9"]
 dev = ["pytest>=8", "ruff"]
+
+[project.urls]
+Homepage = "https://ligandpro.ru/en"
+Repository = "https://github.com/LigandPro/MANGO-benchmark"
+Issues = "https://github.com/LigandPro/MANGO-benchmark/issues"
 
 [tool.setuptools.packages.find]
 include = ["benchmark*"]

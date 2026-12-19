@@ -1,30 +1,107 @@
 cff-version: 1.2.0
-message: "Please cite the MANGO preprint when using these benchmark results."
+message: "If you use this benchmark dataset or code, please cite the MANGO preprint."
 title: "MANGO goal-directed generation benchmark"
 type: dataset
+version: "1.0.0"
+date-released: 2026-12-19
+abstract: >-
+  Goal-directed molecular generation benchmark accompanying MANGO (ChemRxiv v1).
+  Evaluates MANGO priors (15 GuacaMol ablations and 3 CuMAr priors) alongside
+  ACEGEN, REINVENT4, and DrugEx under a shared canonical-isomeric SMILES oracle
+  and deduplication ledger across a 24-task GuacaMol/PMO paper panel and a
+  25-task audit panel (including Valsartan SMARTS). Includes 2,625 archived
+  score trajectories, summary tables, reproduction scripts, and generator patches.
+repository-code: "https://github.com/LigandPro/MANGO-benchmark"
+url: "https://ligandpro.ru/en"
+license: MIT
+keywords:
+  - molecular generation
+  - benchmark
+  - reinforcement learning
+  - de novo drug design
+  - cheminformatics
+  - smiles
+  - goal-directed optimization
 authors:
-  - {family-names: Gurevich, given-names: Pavel E.}
-  - {family-names: Kholmanskikh, given-names: Daniil D.}
-  - {family-names: Schneider, given-names: Mark Yu.}
-  - {family-names: Ryabchenko, given-names: Daria A.}
-  - {family-names: Fedisheva, given-names: Kseniia A.}
-  - {family-names: Kadyrov, given-names: Shamil D.}
-  - {family-names: Oseledets, given-names: Ivan V.}
-  - {family-names: Nikolenko, given-names: Sergei A.}
-  - {family-names: Pak, given-names: Marina A.}
+  - family-names: Gurevich
+    given-names: Pavel E.
+    email: p.gurevich@ligandpro.ru
+    orcid: "https://orcid.org/0009-0001-2810-8123"
+    affiliation: "Applied AI Institute; Ligand Pro LLC; Zelinsky Institute of Organic Chemistry, Russian Academy of Sciences"
+  - family-names: Kholmanskikh
+    given-names: Daniil D.
+    orcid: "https://orcid.org/0009-0002-6910-9007"
+    affiliation: "Ligand Pro LLC; Chemistry Department, Lomonosov Moscow State University"
+  - family-names: Schneider
+    given-names: Mark Yu.
+    orcid: "https://orcid.org/0009-0006-6701-0555"
+    affiliation: "Ligand Pro LLC; Chemistry Department, Lomonosov Moscow State University; Group of Theoretical Chemistry, Zelinsky Institute of Organic Chemistry, Russian Academy of Sciences"
+  - family-names: Ryabchenko
+    given-names: Daria A.
+    orcid: "https://orcid.org/0009-0000-3304-418X"
+    affiliation: "Applied AI Institute; Ligand Pro LLC"
+  - family-names: Fedisheva
+    given-names: Kseniia A.
+    orcid: "https://orcid.org/0009-0002-1164-5253"
+    affiliation: "Ligand Pro LLC"
+  - family-names: Kadyrov
+    given-names: Shamil D.
+    orcid: "https://orcid.org/0009-0009-9455-6125"
+    affiliation: "Ligand Pro LLC"
+  - family-names: Oseledets
+    given-names: Ivan V.
+    orcid: "https://orcid.org/0000-0003-2071-2163"
+    affiliation: "AXXX; Lomonosov Moscow State University"
+  - family-names: Nikolenko
+    given-names: Sergei A.
+    orcid: "https://orcid.org/0000-0003-1150-9390"
+    affiliation: "Ligand Pro LLC"
+  - family-names: Pak
+    given-names: Marina A.
+    orcid: "https://orcid.org/0000-0003-1075-6509"
+    affiliation: "Ligand Pro LLC"
 preferred-citation:
-    type: article
-    title: "MANGO: A Modular Autoregressive Transformer for Molecular Generation and Optimization"
-    doi: "10.26434/chemrxiv.15013432/v1"
-    journal: ChemRxiv
-    year: 2026
-    authors:
-      - {family-names: Gurevich, given-names: Pavel E.}
-      - {family-names: Kholmanskikh, given-names: Daniil D.}
-      - {family-names: Schneider, given-names: Mark Yu.}
-      - {family-names: Ryabchenko, given-names: Daria A.}
-      - {family-names: Fedisheva, given-names: Kseniia A.}
-      - {family-names: Kadyrov, given-names: Shamil D.}
-      - {family-names: Oseledets, given-names: Ivan V.}
-      - {family-names: Nikolenko, given-names: Sergei A.}
-      - {family-names: Pak, given-names: Marina A.}
+  type: article
+  title: "MANGO: A Modular Autoregressive Transformer for Molecular Generation and Optimization"
+  doi: "10.26434/chemrxiv.15013432/v1"
+  journal: ChemRxiv
+  year: 2026
+  url: "https://doi.org/10.26434/chemrxiv.15013432/v1"
+  authors:
+    - family-names: Gurevich
+      given-names: Pavel E.
+      email: p.gurevich@ligandpro.ru
+      orcid: "https://orcid.org/0009-0001-2810-8123"
+      affiliation: "Applied AI Institute; Ligand Pro LLC; Zelinsky Institute of Organic Chemistry, Russian Academy of Sciences"
+    - family-names: Kholmanskikh
+      given-names: Daniil D.
+      orcid: "https://orcid.org/0009-0002-6910-9007"
+      affiliation: "Ligand Pro LLC; Chemistry Department, Lomonosov Moscow State University"
+    - family-names: Schneider
+      given-names: Mark Yu.
+      orcid: "https://orcid.org/0009-0006-6701-0555"
+      affiliation: "Ligand Pro LLC; Chemistry Department, Lomonosov Moscow State University; Group of Theoretical Chemistry, Zelinsky Institute of Organic Chemistry, Russian Academy of Sciences"
+    - family-names: Ryabchenko
+      given-names: Daria A.
+      orcid: "https://orcid.org/0009-0000-3304-418X"
+      affiliation: "Applied AI Institute; Ligand Pro LLC"
+    - family-names: Fedisheva
+      given-names: Kseniia A.
+      orcid: "https://orcid.org/0009-0002-1164-5253"
+      affiliation: "Ligand Pro LLC"
+    - family-names: Kadyrov
+      given-names: Shamil D.
+      orcid: "https://orcid.org/0009-0009-9455-6125"
+      affiliation: "Ligand Pro LLC"
+    - family-names: Oseledets
+      given-names: Ivan V.
+      orcid: "https://orcid.org/0000-0003-2071-2163"
+      affiliation: "AXXX; Lomonosov Moscow State University"
+    - family-names: Nikolenko
+      given-names: Sergei A.
+      orcid: "https://orcid.org/0000-0003-1150-9390"
+      affiliation: "Ligand Pro LLC"
+    - family-names: Pak
+      given-names: Marina A.
+      orcid: "https://orcid.org/0000-0003-1075-6509"
+      affiliation: "Ligand Pro LLC"
