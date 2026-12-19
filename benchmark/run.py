@@ -34,15 +34,18 @@ def check_asset(path, expected):
         actual = digest.hexdigest()
     else:
         actual = sha256(path)
-    if actual != expected:
+    allowed = {expected} if isinstance(expected, str) else set(expected)
+    if actual not in allowed:
         raise ValueError(f"Unexpected SHA-256 for {path}")
 
 
 def check_weights(model, prior, weights):
     if model == "mango":
-        assets = PRIORS[prior]
-        for name in ("checkpoint", "tokenizer"):
-            check_asset(weights / assets[name], assets[name + "_sha256"])
+        from .adapters.mango import resolve_assets
+
+        checkpoint, checkpoint_hashes, tokenizer, tokenizer_hash = resolve_assets(prior, weights)
+        check_asset(checkpoint, checkpoint_hashes)
+        check_asset(tokenizer, tokenizer_hash)
     else:
         assets = release_manifest()["asset_sha256"][model]
         if model == "acegen":

@@ -111,9 +111,9 @@ Each (model, task, seed) starts with an empty ledger. The first valid submission
 
 ## Weights and data
 
-This repository contains score trajectories, not model weights or training datasets. Weights-only open-benchmark MANGO priors (15 GuacaMol seed-42 priors and 3 MOSES priors) and all 10 matching ChEMBL 33 tokenizers are publicly available on Zenodo at [https://doi.org/10.5281/zenodo.25414407](https://doi.org/10.5281/zenodo.25414407) (CC BY-SA 4.0).
+This repository contains score trajectories, not model weights or training datasets. Weights-only open-benchmark MANGO priors (15 GuacaMol seed-42 priors and 3 MOSES priors) and all 10 matching ChEMBL 33 tokenizers are publicly available on Zenodo at [https://doi.org/10.5281/zenodo.25414407](https://doi.org/10.5281/zenodo.25414407) (`mango_zenodo_tier1.zip`, CC BY-SA 4.0). Extracting that archive directly into `weights/` is supported out of the box by `benchmark.run` for all 15 `litr_prior_ablation_*` priors, with SHA-256 verification against both the original full checkpoints and the public weights-only exports in [priors.yaml](configs/priors.yaml).
 
-To request CuMAr-trained priors (2M, 10M, 50M), curated CuMAr datasets, or the full pre-stripped checkpoints matching the SHA-256 hashes in [priors.yaml](configs/priors.yaml), contact [Pavel Gurevich](mailto:p.gurevich@ligandpro.ru) and specify the prior, representation and tokenizer. Access to CuMAr data and CuMAr-trained weights is subject to the underlying sources' licensing and redistribution terms. See [MANGO's access instructions](https://github.com/LigandPro/MANGO#model-weights-and-data) and the [preprint](https://doi.org/10.26434/chemrxiv.15013432/v1), Data availability.
+To request CuMAr-trained priors (2M, 10M, 50M), curated CuMAr datasets, or the original full checkpoints (including optimizer state), contact [Pavel Gurevich](mailto:p.gurevich@ligandpro.ru) and specify the prior, representation and tokenizer. Access to CuMAr data and CuMAr-trained weights is subject to the underlying sources' licensing and redistribution terms. See [MANGO's access instructions](https://github.com/LigandPro/MANGO#model-weights-and-data) and the [preprint](https://doi.org/10.26434/chemrxiv.15013432/v1), Data availability.
 
 ## Citation
 

@@ -116,3 +116,44 @@ def test_launcher_from_other_directory(tmp_path, monkeypatch):
     assert result["calls"] == 2 and result["budget_reached"]
     with pytest.raises(FileExistsError):
         run.main()
+
+
+def test_public_zenodo_weights_layout(tmp_path, monkeypatch):
+    from benchmark import run
+    from benchmark.adapters import mango
+
+    priors = yaml.safe_load((ROOT / "configs/priors.yaml").read_text())
+    guacamol_priors = [k for k in priors if k.startswith("litr_prior_ablation_")]
+    assert len(guacamol_priors) == 15
+    for name in guacamol_priors:
+        assert "public_checkpoint" in priors[name]
+        assert "public_checkpoint_sha256" in priors[name]
+        assert "public_tokenizer" in priors[name]
+
+    prior = "litr_prior_ablation_smiles_atomwise_75aug"
+    pub_ckpt = tmp_path / priors[prior]["public_checkpoint"]
+    pub_ckpt.parent.mkdir(parents=True)
+    pub_ckpt.write_bytes(b"weights-only-ckpt")
+    pub_tok = tmp_path / priors[prior]["public_tokenizer"]
+    pub_tok.mkdir(parents=True)
+    (pub_tok / "config.json").write_text("{}")
+
+    ckpt_hash = hashlib.sha256(b"weights-only-ckpt").hexdigest()
+    tok_hash = hashlib.sha256(b"config.json{}").hexdigest()
+    patched = dict(priors)
+    patched[prior] = dict(
+        priors[prior],
+        public_checkpoint_sha256=ckpt_hash,
+        tokenizer_sha256=tok_hash,
+    )
+    monkeypatch.setattr(mango, "PRIORS", patched)
+
+    run.check_weights("mango", prior, tmp_path)
+    cfg_path = mango.configure(SETTINGS["mango"], prior, tmp_path, tmp_path, 0)
+    cfg = yaml.safe_load(cfg_path.read_text())
+    assert Path(cfg["model"]["prior_ckpt"]) == pub_ckpt
+    assert Path(cfg["tokenizer"]["tokenizer_path"]) == pub_tok
+
+    pub_ckpt.write_bytes(b"tampered")
+    with pytest.raises(ValueError, match="Unexpected SHA-256"):
+        run.check_weights("mango", prior, tmp_path)
