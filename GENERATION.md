@@ -13,7 +13,7 @@ Use a separate Linux environment for each generator. Run commands from this chec
 | [REINVENT4 4.7.15](https://github.com/MolecularAI/REINVENT4/tree/31b90474cabbebe4a37beb3f16e5b770ec602779) | `31b90474cabbebe4a37beb3f16e5b770ec602779` | `reinvent.prior` in the weights directory. |
 | [DrugEx 3.4.8](https://github.com/CDDLeiden/DrugEx/tree/bf61ce71db96bdfe25cc2832ec0d4cf0b1142db4) | `bf61ce71db96bdfe25cc2832ec0d4cf0b1142db4` | `chembl_31_smiles_rnn_PT.pkg` and `chembl_31_smiles_rnn_PT.vocab` in the weights directory. |
 
-MANGO weights are not distributed here. See [Weights and data](README.md#weights-and-data) to request a checkpoint and matching tokenizer. The runner checks asset hashes before training. Directory hashes cover relative paths and file contents in sorted path order. Do not add extra files to tokenizer directories.
+MANGO weights are not distributed in this repository. Open-benchmark GuacaMol and MOSES priors (weights-only) and matching ChEMBL 33 tokenizers are published on Zenodo at [https://doi.org/10.5281/zenodo.25414407](https://doi.org/10.5281/zenodo.25414407); see [Weights and data](README.md#weights-and-data) for CuMAr-trained priors or full pre-stripped checkpoints. The runner checks asset hashes before training (note that weights-only Zenodo exports have different SHA-256 hashes from the full training checkpoints recorded in `configs/priors.yaml`). Directory hashes cover relative paths and file contents in sorted path order. Do not add extra files to tokenizer directories.
 
 ### MANGO
 

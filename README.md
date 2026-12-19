@@ -7,6 +7,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Preprint: ChemRxiv](https://img.shields.io/badge/preprint-ChemRxiv-b31b1b?style=flat-square)](https://doi.org/10.26434/chemrxiv.15013432/v1)
+[![Weights: Zenodo](https://img.shields.io/badge/weights-Zenodo-024DAD?style=flat-square)](https://doi.org/10.5281/zenodo.25414407)
 [![LigandPro](https://img.shields.io/badge/org-LigandPro-1f6feb?style=flat-square)](https://ligandpro.ru/en)
 
 [Run the benchmark](#run-the-benchmark) · [CPU reproduction](#reproduce-the-paper-on-cpu) · [Figure 3](#figure-3) · [Data format](#what-the-data-contain) · [Citation](#citation)
@@ -110,7 +111,9 @@ Each (model, task, seed) starts with an empty ledger. The first valid submission
 
 ## Weights and data
 
-This repository contains score trajectories, not model weights or training datasets. To request MANGO weights and matching tokenizer files, contact [Pavel Gurevich](mailto:p.gurevich@ligandpro.ru) and specify the prior, representation and tokenizer from [priors.yaml](configs/priors.yaml). Access to weights and curated CuMAr data is subject to the underlying sources' licensing and redistribution terms. See [MANGO's access instructions](https://github.com/LigandPro/MANGO#model-weights-and-data) and the [preprint](https://doi.org/10.26434/chemrxiv.15013432/v1), Data availability.
+This repository contains score trajectories, not model weights or training datasets. Weights-only open-benchmark MANGO priors (15 GuacaMol seed-42 priors and 3 MOSES priors) and all 10 matching ChEMBL 33 tokenizers are publicly available on Zenodo at [https://doi.org/10.5281/zenodo.25414407](https://doi.org/10.5281/zenodo.25414407) (CC BY-SA 4.0).
+
+To request CuMAr-trained priors (2M, 10M, 50M), curated CuMAr datasets, or the full pre-stripped checkpoints matching the SHA-256 hashes in [priors.yaml](configs/priors.yaml), contact [Pavel Gurevich](mailto:p.gurevich@ligandpro.ru) and specify the prior, representation and tokenizer. Access to CuMAr data and CuMAr-trained weights is subject to the underlying sources' licensing and redistribution terms. See [MANGO's access instructions](https://github.com/LigandPro/MANGO#model-weights-and-data) and the [preprint](https://doi.org/10.26434/chemrxiv.15013432/v1), Data availability.
 
 ## Citation
 
