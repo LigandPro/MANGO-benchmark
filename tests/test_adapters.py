@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -157,3 +158,24 @@ def test_public_zenodo_weights_layout(tmp_path, monkeypatch):
     pub_ckpt.write_bytes(b"tampered")
     with pytest.raises(ValueError, match="Unexpected SHA-256"):
         run.check_weights("mango", prior, tmp_path)
+
+
+def test_priors_yaml_sha256_format():
+    priors = yaml.safe_load((ROOT / "configs/priors.yaml").read_text())
+    assert len(priors) == 18
+    hex64 = re.compile(r"^[0-9a-f]{64}$")
+    for name, entry in priors.items():
+        for key in ("checkpoint_sha256", "public_checkpoint_sha256", "tokenizer_sha256"):
+            if key in entry:
+                assert hex64.fullmatch(str(entry[key])), (
+                    f"{name}.{key} invalid SHA-256: {entry[key]}"
+                )
+
+
+def test_missing_mango_weights_clear_error(tmp_path):
+    from benchmark import run
+
+    with pytest.raises(FileNotFoundError, match="public Zenodo path"):
+        run.check_weights("mango", "litr_prior_ablation_smiles_atomwise_75aug", tmp_path)
+    with pytest.raises(FileNotFoundError, match="available on request"):
+        run.check_weights("mango", "new_cumar_2M", tmp_path)

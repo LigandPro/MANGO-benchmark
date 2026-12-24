@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this benchmark dataset or code, please cite the MANGO preprint."
 title: "MANGO goal-directed generation benchmark"
 type: dataset
-version: "1.0.0"
-date-released: 2026-12-19
+version: "1.0.2"
+date-released: 2026-12-24
 abstract: >-
   Goal-directed molecular generation benchmark accompanying MANGO (ChemRxiv v1).
   Evaluates MANGO priors (15 GuacaMol ablations and 3 CuMAr priors) alongside

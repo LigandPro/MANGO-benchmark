@@ -8,7 +8,7 @@ Use a separate Linux environment for each generator. Run commands from this chec
 
 | Generator | Upstream revision | Assets |
 |---|---|---|
-| [MANGO 1.0.0](https://github.com/LigandPro/MANGO/tree/ff0b80b961f1c2bb5519a76f4089dcadad47a263) | `ff0b80b961f1c2bb5519a76f4089dcadad47a263` | Recreate the paths in [priors.yaml](configs/priors.yaml) under the weights directory, including the tokenizer folder. |
+| [MANGO 1.0.0](https://github.com/LigandPro/MANGO/tree/91ccb8d8979d994b89b5df6fb73235430a1a8ded) | `91ccb8d8979d994b89b5df6fb73235430a1a8ded` | Recreate the paths in [priors.yaml](configs/priors.yaml) under the weights directory, including the tokenizer folder. |
 | [ACEGEN 1.1](https://github.com/Acellera/acegen-open/tree/39394550394ad8550e9802111a7a68f55aab6095) | `39394550394ad8550e9802111a7a68f55aab6095` | `gru_chembl34` and its vocabulary from `acegen/priors/` in the pinned checkout. |
 | [REINVENT4 4.7.15](https://github.com/MolecularAI/REINVENT4/tree/31b90474cabbebe4a37beb3f16e5b770ec602779) | `31b90474cabbebe4a37beb3f16e5b770ec602779` | `reinvent.prior` in the weights directory. |
 | [DrugEx 3.4.8](https://github.com/CDDLeiden/DrugEx/tree/bf61ce71db96bdfe25cc2832ec0d4cf0b1142db4) | `bf61ce71db96bdfe25cc2832ec0d4cf0b1142db4` | `chembl_31_smiles_rnn_PT.pkg` and `chembl_31_smiles_rnn_PT.vocab` in the weights directory. |
@@ -20,9 +20,9 @@ MANGO weights are not distributed in this repository. Open-benchmark GuacaMol an
 ~~~sh
 python3.11 -m venv .venv-mango
 source .venv-mango/bin/activate
-python -m pip install -e '.[run]' 'mango-molecular-generator @ git+https://github.com/LigandPro/MANGO.git@ff0b80b961f1c2bb5519a76f4089dcadad47a263'
-python -m benchmark.run --model mango --prior new_cumar_2M --weights weights \
-    --task qed --seeds 0 --budget 200 --output outputs/smoke
+python -m pip install -e '.[run]' 'mango-molecular-generator @ git+https://github.com/LigandPro/MANGO.git@91ccb8d8979d994b89b5df6fb73235430a1a8ded'
+python -m benchmark.run --model mango --prior litr_prior_ablation_smiles_atomwise_75aug \
+    --weights weights --task qed --seeds 0 --budget 200 --output outputs/smoke
 ~~~
 
 The historical package was named `litr` (source snapshot `40b12ac146f2716572a21e35f571a6e0df87fa4e`). The runner uses the public MANGO training API. Both versions use the REINVENT squared error with the sampled KL term, entropy term and an additional half-weighted mean replay loss. The buffer retains up to 1,000 high-scoring canonical molecules. New entries must meet the valid batch's 80th percentile. Up to 16 are sampled uniformly every ten updates, starting with the first. The released API and dependency versions differ from the archived environment. Exact seed-by-seed regeneration on GPU has not been verified.
@@ -48,7 +48,7 @@ The patches cover REINVENT component caching and metadata, and DrugEx single-wor
 
 REINVENT4 4.7.15 resolves the seed as `args.seed or config.seed`. The historical launcher supplied only `--seed`. All 25 logs for replicate 0 show `--seed 0` without the seed initialization message, whereas all 25 for replicate 1 record initialization. New runs set the seed in TOML, including zero. Keep reruns separate from the archived scores.
 
-The ACEGEN adapter uses ACEGEN's GRU and sampling utilities with the benchmark's augmented-likelihood update and prioritized replay. The archived configuration requested length 100. The wrapper omitted that argument when constructing `TokenEnv`, so the effective environment limit was 200. This adapter sets 200 explicitly. The setting differs from the value 100 in the local manuscript's supplementary optimization table.
+The ACEGEN adapter uses ACEGEN's GRU and sampling utilities with the benchmark's augmented-likelihood update and prioritized replay. The archived configuration requested length 100. The wrapper omitted that argument when constructing `TokenEnv`, so the effective environment limit was 200. This adapter sets 200 explicitly. This matches the effective 200-token limit (100 nominal) reported in the manuscript's Supporting Information.
 
 The following are observed versions in the audited environments, provided to help resolve upstream installations.
 
@@ -77,7 +77,7 @@ Place the trusted PyTDC model files under `$TDC_CACHE_DIR/<name>/oracle/<name>_c
 Run each command in the corresponding environment after setting up its assets.
 
 ~~~sh
-python -m benchmark.run --model mango --prior new_cumar_2M --suite paper
+python -m benchmark.run --model mango --prior litr_prior_ablation_smiles_atomwise_75aug --suite paper  # or --prior new_cumar_2M with requested CuMAr weights
 python -m benchmark.run --model acegen --suite paper
 python -m benchmark.run --model reinvent4 --suite paper
 python -m benchmark.run --model drugex --suite paper

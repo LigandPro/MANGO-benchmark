@@ -30,25 +30,25 @@ flowchart LR
 
 To **run a generator**, start in the repository root with one CUDA GPU. Follow the [installation and weights guide](GENERATION.md#software-and-assets) for your generator. To **recompute existing scores** without a GPU or weights, skip to [CPU reproduction](#reproduce-the-paper-on-cpu).
 
-First, run a small MANGO check on QED. This task does not require PyTDC.
+First, run a small MANGO check on QED using a public Zenodo prior (after extracting `mango_zenodo_tier1.zip` into `weights/`). This task does not require PyTDC.
 
 ```sh
-python -m benchmark.run --model mango --prior new_cumar_2M --weights weights \
-    --task qed --seeds 0 --budget 200 --output outputs/smoke
+python -m benchmark.run --model mango --prior litr_prior_ablation_smiles_atomwise_75aug \
+    --weights weights --task qed --seeds 0 --budget 200 --output outputs/smoke
 ```
 
-Check `outputs/smoke/qed/new_cumar_2M/seed_000/metrics.json` for `calls` and `budget_reached`. Keep this check separate from the paper results.
+Check `outputs/smoke/qed/litr_prior_ablation_smiles_atomwise_75aug/seed_000/metrics.json` for `calls` and `budget_reached`. Keep this check separate from the paper results.
 
 Next, configure the [QSAR worker](GENERATION.md#qsar-worker), then run and summarize the paper panel (24 tasks × seeds 0–4, up to 10,000 distinct queries per run):
 
 ```sh
-python -m benchmark.run --model mango --prior new_cumar_2M --weights weights \
-    --suite paper --output outputs/paper
+python -m benchmark.run --model mango --prior litr_prior_ablation_smiles_atomwise_75aug \
+    --weights weights --suite paper --output outputs/paper
 python -m scripts.reproduce_results --from-runs outputs/paper --suite paper \
     --output outputs/report
 ```
 
-Compare `sum_auc10_mean` and `sum_top10_mean` in `outputs/report/summary.csv` with [Figure 3](#figure-3). Higher is better. For the 25-task audit including Valsartan SMARTS, use `--suite full` in both commands and a fresh output directory.
+This command runs the open-benchmark GuacaMol prior included in the Zenodo archive; to run the CuMAr 2M headline model from [Figure 3](#figure-3), replace `--prior litr_prior_ablation_smiles_atomwise_75aug` with `--prior new_cumar_2M` after requesting the CuMAr weights (see [Weights and data](#weights-and-data)). Compare `sum_auc10_mean` and `sum_top10_mean` in `outputs/report/summary.csv` with [results/summary.csv](results/summary.csv) and [Figure 3](#figure-3). Higher is better. For the 25-task audit including Valsartan SMARTS, use `--suite full` in both commands and a fresh output directory.
 
 [Run ACEGEN, REINVENT4 or DrugEx](GENERATION.md#full-evaluation) · [Benchmark your own generator](GENERATION.md#benchmark-your-own-generator)
 

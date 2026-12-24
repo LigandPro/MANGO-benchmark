@@ -98,7 +98,7 @@ litr_prior_ablation_smiles_atomwise_75aug:
   checkpoint: guacamol-pretrain-smiles-atomwise-75aug-seed-42/checkpoints/modded-gpt-epoch=09-step=146271-val_loss=0.47307.ckpt
   checkpoint_sha256: e182a7bc5e290b67a17f6b4f62687ea5837edb48cb5b82179dd437c093027fc5
   public_checkpoint: guacamol_weights/guacamol_smiles_atomwise_p075_seed42.ckpt
-  public_checkpoint_sha256: 9afaaa6ba3afea1f4d3e6f66294d325aa7f2a168e0a7a33dcbb84595b895b1a
+  public_checkpoint_sha256: 9afaaa6ba3afea1f4d3e6f66294d325aa7f2a168e0a7a33dcbb84595b895b1a0
   tokenizer: atomwise_tokenizer
   public_tokenizer: tokenizers/smiles_atomwise
   tokenizer_sha256: 79dbdcf66c21132fcea38fd10575ecc0d27a2c23c238e07943a7d55524f5c13f

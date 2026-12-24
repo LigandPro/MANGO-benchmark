@@ -44,6 +44,30 @@ def check_weights(model, prior, weights):
         from .adapters.mango import resolve_assets
 
         checkpoint, checkpoint_hashes, tokenizer, tokenizer_hash = resolve_assets(prior, weights)
+        assets = PRIORS[prior]
+        if not checkpoint.exists():
+            if "public_checkpoint" in assets:
+                pub = Path(weights) / assets["public_checkpoint"]
+                raise FileNotFoundError(
+                    f"Missing checkpoint for prior '{prior}': checked public Zenodo path "
+                    f"'{pub}' and original path '{checkpoint}'."
+                )
+            raise FileNotFoundError(
+                f"Missing checkpoint for prior '{prior}': expected '{checkpoint}'. "
+                "CuMAr-trained priors (new_cumar_*) are available on request and are not in "
+                "the public Zenodo archive; for public weights use a litr_prior_ablation_* "
+                "prior (e.g. litr_prior_ablation_smiles_atomwise_75aug)."
+            )
+        if not tokenizer.exists():
+            if "public_tokenizer" in assets:
+                pub_tok = Path(weights) / assets["public_tokenizer"]
+                raise FileNotFoundError(
+                    f"Missing tokenizer for prior '{prior}': checked public Zenodo path "
+                    f"'{pub_tok}' and original path '{tokenizer}'."
+                )
+            raise FileNotFoundError(
+                f"Missing tokenizer for prior '{prior}': expected '{tokenizer}'."
+            )
         check_asset(checkpoint, checkpoint_hashes)
         check_asset(tokenizer, tokenizer_hash)
     else:
